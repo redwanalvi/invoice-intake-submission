@@ -1,0 +1,18 @@
+{
+  "source": "live authenticated GET /invoices via application container",
+  "captured_at_utc": "2026-12-06T23:06:44.155121+00:00",
+  "count": 1,
+  "invoices": [
+    {
+      "accounting_id": "ACC-0001",
+      "partner_code": "P-1001",
+      "invoice_number": "YM-2026-0107",
+      "issue_date": "2026-01-07",
+      "due_date": "2026-02-28",
+      "subtotal": 304000,
+      "tax_amount": 30400,
+      "total_amount": 334400,
+      "line_count": 3
+    }
+  ]
+}

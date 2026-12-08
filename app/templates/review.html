@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review invoice · {{ document.original_filename }}</title>
+  <link rel="stylesheet" href="/static/invoices.css">
+</head>
+<body>
+  <header class="site-header review-header">
+    <a href="/">← Documents</a>
+    <h1>{{ document.original_filename }}</h1>
+    <span class="badge {{ view.tone }}">{{ view.status }}</span>
+    {% if view.accounting_id %}<strong class="reference">Accounting ID {{ view.accounting_id }}</strong>{% endif %}
+    <p>{{ view.reason }}</p>
+    {% if view.action %}<p class="muted">{{ view.action }}</p>{% endif %}
+    {% if view.duplicate_document_id %}<a href="/documents/{{ view.duplicate_document_id }}/review">View existing document</a>{% endif %}
+    {% if message %}<p class="message" role="status">{{ message }}</p>{% endif %}
+  </header>
+
+  <main class="review-grid">
+    <section class="panel preview">
+      <h2>Original invoice <span lang="ja">請求書</span></h2>
+      {% if document.content_type == "application/pdf" %}
+      <iframe title="Original invoice PDF" src="{{ source_url }}#page=1"></iframe>
+      {% else %}
+      <img class="source-image" alt="Original invoice image" src="{{ source_url }}">
+      {% endif %}
+      <p><a href="{{ source_url }}" target="_blank" rel="noopener">Open original in a new tab</a></p>
+    </section>
+
+    <section class="panel">
+      <h2>{{ "Invoice details" if readonly else "Extraction and verification" }}</h2>
+      {% if master_error %}<p class="message">{{ master_error }}</p>{% endif %}
+      {% for finding in findings if finding.blocks_registration %}
+      <div class="finding blocking">
+        <strong>{{ "Bank-account amendment · お振込先" if finding.field == "bank_annotations" else finding_titles.get(finding.rule_id, "Invoice check") }}</strong>
+        {% if finding.page_number %} · page {{ finding.page_number }}{% endif %}
+        <p>{{ finding.message }}</p>
+        {% include "finding_amount.html" %}
+        <p>{{ finding_action(finding) }}</p>
+      </div>
+      {% endfor %}
+
+      {% if assessment and assessment.result %}
+        <h3>Visual assessment</h3>
+        {% if assessment.result.outcome == "clear" %}<p>No material risk was reported by the visual assessment.</p>{% endif %}
+        {% for observation in assessment.result.observations %}
+        <p class="finding {{ 'blocking' if observation.impact != 'administrative' else '' }}">
+          <strong>Page {{ observation.page }} · {{ observation.region }}</strong><br>
+          {{ observation.field|capitalize }} · {{ observation.mark }}
+        </p>
+        {% endfor %}
+      {% endif %}
+      {% if original %}<p class="muted">The models can miss handwriting and amendments. Check the original even when no annotations were reported.</p>{% endif %}
+
+      {% if view.retry %}
+        {% if view.visual_status != "missing" or not revision or (revision.corrected is none and not revision.verification.findings|selectattr('resolved')|list) or revision.confirmed %}
+        <form class="actions" action="/documents/{{ document.id }}/retry" method="post">
+          <button type="submit">{{ "Run visual assessment" if view.visual_status == "missing" and view.status != "Processing failed" else "Retry processing" }}</button>
+        </form>
+        {% endif %}
+      {% endif %}
+
+      {% if revision and revision.verification.eligible and view.status != "Duplicate invoice" and not readonly and not master_error and view.visual_status not in ["material", "uncertain", "invalid"] %}
+        {% if approval_required and view.status == "Awaiting human approval" %}
+          {% if approval_token %}
+          <form class="message" action="/documents/{{ document.id }}/approve" method="post">
+            <input type="hidden" name="revision_number" value="{{ revision.revision }}">
+            <input type="hidden" name="review_token" value="{{ approval_token }}">
+            <label>Approval note <input type="text" name="note" required placeholder="Record what you checked against the original"></label>
+            <button type="submit">Approve and register</button>
+          </form>
+          {% else %}
+          <p><a href="{{ view.review_url }}">Open the current review to approve and register</a></p>
+          {% endif %}
+        {% elif not approval_required and (view.status == "Awaiting human approval" or view.visual_status == "missing") and (revision.corrected is not none or revision.verification.findings|selectattr('resolved')|list) and not revision.confirmed %}
+          <form class="message" action="/documents/{{ document.id }}/confirm" method="post">
+            <input type="hidden" name="revision_number" value="{{ revision.revision }}">
+            <label>Confirmation note <input type="text" name="note" required placeholder="Record the source evidence you checked"></label>
+            <button type="submit">{{ "Confirm revision" if view.visual_status == "missing" else "Confirm revision and register" }}</button>
+          </form>
+        {% endif %}
+      {% endif %}
+
+      {% if revision and revision.normalized.total_amount is not none %}
+      <h3>Calculated amounts</h3>
+      <table>
+        <thead><tr><th>Subtotal · 小計</th><th>Consumption tax · 消費税</th><th>Total · 合計</th></tr></thead>
+        <tbody><tr>
+        {% for amount in [revision.normalized.subtotal, revision.normalized.tax_amount, revision.normalized.total_amount] %}
+          <td>{{ "¥{:,}".format(amount) if amount is not none else "—" }}</td>
+        {% endfor %}
+        </tr></tbody>
+      </table>
+      {% endif %}
+
+      {% if original %}
+        {% if can_edit %}
+        <form action="/documents/{{ document.id }}/corrections" method="post">
+          <input type="hidden" name="revision_number" value="{{ revision.revision if revision else 0 }}">
+          <input type="hidden" name="correction_type" value="transcription_error">
+        {% endif %}
+        <fieldset>
+          <legend>Supplier and invoice details · 取引先・請求書</legend>
+          {% if can_edit and partners %}
+          <label>Accounting supplier · 取引先
+            <select name="partner_code">
+              <option value="">Keep extracted supplier match</option>
+              {% for partner in partners %}<option value="{{ partner.partner_code }}" {% if partner.partner_code == selected_partner %}selected{% endif %}>{{ partner.name }} · {{ partner.partner_code }} · {{ partner.registration_no }}</option>{% endfor %}
+            </select>
+          </label>
+          {% elif selected_partner %}<p>Accounting supplier · 取引先 <strong>{{ selected_partner }}</strong></p>{% endif %}
+          {% for field in header_fields %}
+          <div class="field-row">
+            {% if can_edit %}
+            <label for="field-{{ field.path }}">{{ field.label }}</label>
+            <input id="field-{{ field.path }}" type="text" name="{{ field.path }}" value="{{ field.value }}">
+            <input type="hidden" name="page__{{ field.path }}" value="{{ field.page }}">
+            {% else %}
+            <span>{{ field.label }}</span><strong>{{ field.value or "—" }}</strong>
+            {% endif %}
+            <small>Original extraction: {{ field.original_value or "[" ~ field.status ~ "]" }} · page {{ field.page }}</small>
+          </div>
+          {% endfor %}
+        </fieldset>
+
+        <fieldset>
+          <legend>Line items · 明細</legend>
+          {% if line_rows %}
+          <div class="table-scroll">
+            <table class="lines">
+              <thead><tr><th scope="col">Line</th>{% for field in line_rows[0].fields %}<th scope="col">{{ field.label }}</th>{% endfor %}<th scope="col">Tax code · 税区分</th></tr></thead>
+              <tbody>
+              {% for line in line_rows %}
+              <tr>
+                <th scope="row">{{ line.index + 1 }}<br><small>Page {{ line.page }}</small></th>
+                {% for field in line.fields %}
+                <td>
+                  {% if can_edit %}<input aria-label="Line {{ line.index + 1 }} {{ field.label }}" type="text" name="{{ field.path }}" value="{{ field.value }}">
+                  {% else %}{{ field.value or "—" }}{% endif %}
+                  <br><small>Original: {{ field.original_value or "[" ~ field.status ~ "]" }}</small>
+                </td>
+                {% endfor %}
+                <td>
+                  {% if can_edit and tax_codes %}
+                  <select aria-label="Line {{ line.index + 1 }} tax code · 税区分" name="tax_code__{{ line.index }}">
+                    <option value="">Keep extracted rate</option>
+                    {% for tax in tax_codes %}<option value="{{ tax.tax_code }}" {% if tax.tax_code == line.tax_code %}selected{% endif %}>{{ tax.tax_code }} · {{ "%.0f"|format(tax.rate * 100) }}%</option>{% endfor %}
+                  </select>
+                  {% else %}{{ line.tax_code or "—" }}{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}<p>No line items were read.</p>{% endif %}
+        </fieldset>
+
+        {% if tax_total_rows %}
+        <fieldset>
+          <legend>Printed tax breakdown · 消費税の内訳</legend>
+          {% for row in tax_total_rows %}
+          <h3>Tax group {{ row.index + 1 }} · page {{ row.page }}</h3>
+          {% for field in row.fields %}
+          <div class="field-row">
+            {% if can_edit %}
+            <label for="field-{{ field.path }}">{{ field.label }}</label>
+            <input id="field-{{ field.path }}" type="text" name="{{ field.path }}" value="{{ field.value }}">
+            {% else %}<span>{{ field.label }}</span><strong>{{ field.value or "—" }}</strong>{% endif %}
+            <small>Original extraction: {{ field.original_value or "[" ~ field.status ~ "]" }}</small>
+          </div>
+          {% endfor %}
+          {% endfor %}
+        </fieldset>
+        {% endif %}
+
+        {% if can_edit %}
+        <fieldset>
+          <legend>Save a transcription correction</legend>
+          <p>Change a field only when the original clearly supports the corrected reading. Use the discrepancy form below when the source itself conflicts.</p>
+          <label>Reason <textarea name="reason"></textarea></label>
+          <label>Source evidence <textarea name="evidence" placeholder="Describe what you can see and identify the page"></textarea></label>
+          <button type="submit">Save corrections and verify again</button>
+        </fieldset>
+        </form>
+
+        <details>
+          <summary>Record a discrepancy in the original invoice</summary>
+          <p>This records the source problem and blocks registration. Ask the supplier for a corrected invoice.</p>
+          <form action="/documents/{{ document.id }}/corrections" method="post">
+            <input type="hidden" name="revision_number" value="{{ revision.revision if revision else 0 }}">
+            <input type="hidden" name="correction_type" value="source_discrepancy">
+            <label>Affected field
+              <select name="discrepancy_field" required>
+                <option value="">Choose a field</option>
+                {% for field in header_fields %}<option value="{{ field.path }}">{{ field.label }}</option>{% endfor %}
+                {% for line in line_rows %}{% for field in line.fields %}<option value="{{ field.path }}">Line {{ line.index + 1 }} · {{ field.label }}</option>{% endfor %}{% endfor %}
+                {% for row in tax_total_rows %}{% for field in row.fields %}<option value="{{ field.path }}">Tax group {{ row.index + 1 }} · {{ field.label }}</option>{% endfor %}{% endfor %}
+              </select>
+            </label>
+            <label>Reason <input type="text" name="reason" required></label>
+            <label>Source evidence <textarea name="evidence" required></textarea></label>
+            <button class="secondary" type="submit">Save discrepancy and keep on hold</button>
+          </form>
+        </details>
+
+        {% if revision %}
+        <form class="actions" action="/documents/{{ document.id }}/reverify" method="post">
+          <input type="hidden" name="revision_number" value="{{ revision.revision }}">
+          <button class="secondary" type="submit">Verify again against accounting</button>
+        </form>
+        {% endif %}
+        {% endif %}
+
+        {% for finding in findings %}
+          {% if can_resolve and finding.severity == "review" and finding.rule_id in ["V2", "V7"] and finding.field != "bank_annotations" and not finding.resolved and finding.page_number %}
+          <details>
+            <summary>Record review evidence · {{ finding_titles[finding.rule_id] }}</summary>
+            <form action="/documents/{{ document.id }}/resolve" method="post">
+              <input type="hidden" name="revision_number" value="{{ revision.revision }}">
+              <input type="hidden" name="finding_index" value="{{ loop.index0 }}">
+              <input type="hidden" name="page_number" value="{{ finding.page_number }}">
+              <label>Resolution note <input type="text" name="note" required></label>
+              <label>Source evidence <input type="text" name="evidence" required></label>
+              <button type="submit">Record evidence and verify again</button>
+            </form>
+          </details>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+      <details>
+        <summary>Evidence and technical details</summary>
+        {% if annotation_rows %}
+        <h3>Annotations in the original extraction</h3>
+        {% for annotation in annotation_rows %}
+          <p>{{ annotation.category|capitalize }} · page {{ annotation.page }}
+          {% if annotation.affected_fields %} · {{ annotation.affected_fields|join(", ") }}{% endif %}</p>
+        {% endfor %}
+        {% endif %}
+        {% if revision %}
+          <p>Revision {{ revision.revision }}</p>
+          {% if revision.approval_note %}<p>Approval note: {{ revision.approval_note }}</p>{% endif %}
+          {% if revision.confirmation_note %}<p>Confirmation note: {{ revision.confirmation_note }}</p>{% endif %}
+          {% for correction in revision.corrected or [] %}<p>{{ correction.field_path }} · page {{ correction.source_page }} · {{ correction.reason }} · {{ correction.evidence }}</p>{% endfor %}
+        {% endif %}
+        {% if extraction_metadata %}<p>Extraction model: {{ extraction_metadata.model }}{% if extraction_metadata.fallback_reason %} · {{ extraction_metadata.fallback_reason }}{% endif %}</p>{% endif %}
+        {% if assessment %}<p>Visual assessment model: {{ assessment.model or "unavailable" }} · {{ view.visual_status }}{% if assessment.error_code %} · {{ assessment.error_code }}{% endif %}{% if assessment.fallback_reason %} · {{ assessment.fallback_reason }}{% endif %}</p>{% endif %}
+        {% if document.processing_error %}<p class="error">{{ document.processing_error }}</p>{% endif %}
+        {% for finding in findings %}
+          <p>{{ finding.rule_id }} · {{ finding.message }}
+          {% if finding.field and finding.field != "bank_annotations" and finding.rule_id != "V7" and finding.observed is not none %}<br>Observed: {{ finding.observed }}{% if finding.expected is not none %} · Expected: {{ finding.expected }}{% endif %}{% endif %}
+          {% if finding.resolved %}<br>{{ finding.resolution_note }} · {{ finding.resolution_evidence }}{% endif %}</p>
+        {% endfor %}
+        {% for attempt in attempts %}<p>{{ attempt.outcome }}{% if attempt.error_code %} · {{ attempt.error_code }}{% endif %}</p>{% endfor %}
+      </details>
+    </section>
+  </main>
+</body>
+</html>

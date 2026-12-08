@@ -1,0 +1,527 @@
+{
+  "source": "live running application SQLite database",
+  "captured_at_utc": "2026-12-06T23:21:51.912138+00:00",
+  "count": 12,
+  "records": [
+    {
+      "filename": "invoice_01.pdf",
+      "document_id": "6d05242e1f984ee8b9c158df554e0877",
+      "sha256": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "page_count": 1,
+      "embedded_text_page_count": 1,
+      "state": "registered",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-4-hydrogen",
+      "fallback_reason": null,
+      "normalized": {
+        "partner_code": "P-1001",
+        "supplier_name": "株式会社山田製作所",
+        "invoice_number": "YM-2026-0107",
+        "issue_date": "2026-01-07",
+        "due_date": "2026-02-28",
+        "subtotal": 304000,
+        "tax_amount": 30400,
+        "total_amount": 334400,
+        "line_count": 3
+      },
+      "verification": {
+        "eligible": true,
+        "findings": [
+          {
+            "rule_id": "V5",
+            "severity": "info",
+            "field": "currency",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": [
+        {
+          "outcome": "registered",
+          "error_code": null,
+          "accounting_id": "ACC-0001",
+          "created_at": "2026-12-06T21:31:11.783374+00:00"
+        }
+      ]
+    },
+    {
+      "filename": "invoice_09.pdf",
+      "document_id": "0503a5f6e13b4164a44a02b4427cc785",
+      "sha256": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "page_count": 1,
+      "embedded_text_page_count": 0,
+      "state": "held",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1004",
+        "supplier_name": "大阪機械工業株式会社",
+        "invoice_number": "OSK-26-0128",
+        "issue_date": "2026-01-28",
+        "due_date": "2026-02-20",
+        "subtotal": 134088,
+        "tax_amount": 13408,
+        "total_amount": 147496,
+        "line_count": 2
+      },
+      "verification": {
+        "eligible": false,
+        "findings": [
+          {
+            "rule_id": "V5",
+            "severity": "info",
+            "field": "currency",
+            "observed": null,
+            "expected": null
+          },
+          {
+            "rule_id": "V6",
+            "severity": "blocking",
+            "field": "printed_headline_total",
+            "observed": 147497,
+            "expected": 147496
+          },
+          {
+            "rule_id": "V6",
+            "severity": "blocking",
+            "field": "printed_footer_total",
+            "observed": 147497,
+            "expected": 147496
+          }
+        ]
+      },
+      "registration_attempts": []
+    },
+    {
+      "filename": "invoice_02.pdf",
+      "document_id": "83a8693bbff74cc0bd78e548bb52ed95",
+      "sha256": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "page_count": 2,
+      "embedded_text_page_count": 2,
+      "state": "registered",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1004",
+        "supplier_name": "大阪機械工業株式会社",
+        "invoice_number": "OSK-26-0112",
+        "issue_date": "2026-01-12",
+        "due_date": "2026-02-20",
+        "subtotal": 1419080,
+        "tax_amount": 141908,
+        "total_amount": 1560988,
+        "line_count": 26
+      },
+      "verification": {
+        "eligible": true,
+        "findings": [
+          {
+            "rule_id": "V5",
+            "severity": "info",
+            "field": "currency",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": [
+        {
+          "outcome": "registered",
+          "error_code": null,
+          "accounting_id": "ACC-0002",
+          "created_at": "2026-12-06T23:08:46.234340+00:00"
+        }
+      ]
+    },
+    {
+      "filename": "invoice_03.pdf",
+      "document_id": "cb3f9c1a9bc44de7a0a225f893caf67e",
+      "sha256": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "page_count": 1,
+      "embedded_text_page_count": 1,
+      "state": "registered",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1003",
+        "supplier_name": "東京フーズ株式会社",
+        "invoice_number": "TF-2026-0115",
+        "issue_date": "2026-01-15",
+        "due_date": "2026-02-15",
+        "subtotal": 115340,
+        "tax_amount": 10017,
+        "total_amount": 125357,
+        "line_count": 4
+      },
+      "verification": {
+        "eligible": true,
+        "findings": [
+          {
+            "rule_id": "V5",
+            "severity": "info",
+            "field": "currency",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": [
+        {
+          "outcome": "registered",
+          "error_code": null,
+          "accounting_id": "ACC-0003",
+          "created_at": "2026-12-06T23:08:53.707045+00:00"
+        }
+      ]
+    },
+    {
+      "filename": "invoice_04.jpg",
+      "document_id": "21fd17c523ec43d7830a094254bedd97",
+      "sha256": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "page_count": 1,
+      "embedded_text_page_count": 0,
+      "state": "registered",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1002",
+        "supplier_name": "有限会社佐藤商店",
+        "invoice_number": "SATO-260118",
+        "issue_date": "2026-01-18",
+        "due_date": "2026-03-31",
+        "subtotal": 219000,
+        "tax_amount": 21900,
+        "total_amount": 240900,
+        "line_count": 2
+      },
+      "verification": {
+        "eligible": true,
+        "findings": [
+          {
+            "rule_id": "V7",
+            "severity": "info",
+            "field": "annotations",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": [
+        {
+          "outcome": "registered",
+          "error_code": null,
+          "accounting_id": "ACC-0004",
+          "created_at": "2026-12-06T23:09:00.332781+00:00"
+        }
+      ]
+    },
+    {
+      "filename": "invoice_05.jpg",
+      "document_id": "7d9ccc1e59d847d289868729e7e5e8b0",
+      "sha256": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "page_count": 1,
+      "embedded_text_page_count": 0,
+      "state": "registered",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1005",
+        "supplier_name": "みらいITソリューションズ株式会社",
+        "invoice_number": "MIT-2026-011",
+        "issue_date": "2026-01-20",
+        "due_date": "2026-02-28",
+        "subtotal": 397000,
+        "tax_amount": 39700,
+        "total_amount": 436700,
+        "line_count": 3
+      },
+      "verification": {
+        "eligible": true,
+        "findings": [
+          {
+            "rule_id": "V5",
+            "severity": "info",
+            "field": "currency",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": [
+        {
+          "outcome": "registered",
+          "error_code": null,
+          "accounting_id": "ACC-0005",
+          "created_at": "2026-12-06T23:09:07.793006+00:00"
+        }
+      ]
+    },
+    {
+      "filename": "invoice_06.jpg",
+      "document_id": "700cbc56a94b4968ad68d9a6c67171de",
+      "sha256": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "page_count": 1,
+      "embedded_text_page_count": 0,
+      "state": "registered",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1001",
+        "supplier_name": "ヤマダ製作所",
+        "invoice_number": "YM-2026-0122",
+        "issue_date": "2026-01-22",
+        "due_date": "2026-02-28",
+        "subtotal": 93000,
+        "tax_amount": 9300,
+        "total_amount": 102300,
+        "line_count": 2
+      },
+      "verification": {
+        "eligible": true,
+        "findings": [
+          {
+            "rule_id": "V5",
+            "severity": "info",
+            "field": "currency",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": [
+        {
+          "outcome": "registered",
+          "error_code": null,
+          "accounting_id": "ACC-0006",
+          "created_at": "2026-12-06T23:09:13.254348+00:00"
+        }
+      ]
+    },
+    {
+      "filename": "invoice_07.jpg",
+      "document_id": "2506834a063645ef8c6f4e915926bee1",
+      "sha256": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "page_count": 1,
+      "embedded_text_page_count": 0,
+      "state": "held",
+      "processing_error": null,
+      "duplicate_of_id": "6d05242e1f984ee8b9c158df554e0877",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1001",
+        "supplier_name": "株式会社山田製作所",
+        "invoice_number": "YM-2026-0107",
+        "issue_date": "2026-01-07",
+        "due_date": "2026-02-28",
+        "subtotal": 304000,
+        "tax_amount": 30400,
+        "total_amount": 334400,
+        "line_count": 3
+      },
+      "verification": {
+        "eligible": true,
+        "findings": [
+          {
+            "rule_id": "V5",
+            "severity": "info",
+            "field": "currency",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": []
+    },
+    {
+      "filename": "invoice_08.jpg",
+      "document_id": "d78fc691ac4f4ef99ce8b8661f3a2231",
+      "sha256": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "page_count": 1,
+      "embedded_text_page_count": 0,
+      "state": "registered",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1003",
+        "supplier_name": "東京フーズ株式会社",
+        "invoice_number": "TF-2026-0125",
+        "issue_date": "2026-01-25",
+        "due_date": "2026-02-25",
+        "subtotal": 110000,
+        "tax_amount": 8936,
+        "total_amount": 118936,
+        "line_count": 2
+      },
+      "verification": {
+        "eligible": true,
+        "findings": [
+          {
+            "rule_id": "V7",
+            "severity": "info",
+            "field": "annotations",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": [
+        {
+          "outcome": "registered",
+          "error_code": null,
+          "accounting_id": "ACC-0007",
+          "created_at": "2026-12-06T23:09:26.081181+00:00"
+        }
+      ]
+    },
+    {
+      "filename": "invoice_10.jpg",
+      "document_id": "3dc5d9ab8c454d058a91c0e42ad72dac",
+      "sha256": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "page_count": 1,
+      "embedded_text_page_count": 0,
+      "state": "held",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": null,
+        "supplier_name": "新星ロジスティクス株式会社",
+        "invoice_number": "SSL-2026-0203",
+        "issue_date": "2026-02-03",
+        "due_date": "2026-03-31",
+        "subtotal": 194800,
+        "tax_amount": 19480,
+        "total_amount": 214280,
+        "line_count": 2
+      },
+      "verification": {
+        "eligible": false,
+        "findings": [
+          {
+            "rule_id": "V2",
+            "severity": "blocking",
+            "field": "supplier_registration_number",
+            "observed": "T9090009000909",
+            "expected": null
+          },
+          {
+            "rule_id": "V5",
+            "severity": "info",
+            "field": "currency",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": []
+    },
+    {
+      "filename": "invoice_11.jpg",
+      "document_id": "7e1ed552b9604f3eab2079d7c36ec091",
+      "sha256": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "page_count": 1,
+      "embedded_text_page_count": 0,
+      "state": "registered",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1002",
+        "supplier_name": "有限会社佐藤商店",
+        "invoice_number": "SATO-260205",
+        "issue_date": "2026-02-05",
+        "due_date": "2026-03-31",
+        "subtotal": 113700,
+        "tax_amount": 11370,
+        "total_amount": 125070,
+        "line_count": 2
+      },
+      "verification": {
+        "eligible": true,
+        "findings": []
+      },
+      "registration_attempts": [
+        {
+          "outcome": "registered",
+          "error_code": null,
+          "accounting_id": "ACC-0008",
+          "created_at": "2026-12-06T23:09:37.592026+00:00"
+        }
+      ]
+    },
+    {
+      "filename": "invoice_12.jpg",
+      "document_id": "64b07f2685a54df2bac8b224419c353d",
+      "sha256": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "page_count": 1,
+      "embedded_text_page_count": 0,
+      "state": "registered",
+      "processing_error": null,
+      "duplicate_of_id": null,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_reason": "primary daily quota exhausted until 2026-12-07T08:51:33.533931+00:00; using gemini-3.5-flash-lite",
+      "normalized": {
+        "partner_code": "P-1005",
+        "supplier_name": "みらいITソリューションズ株式会社",
+        "invoice_number": "MIT-2026-014",
+        "issue_date": "2026-02-10",
+        "due_date": "2026-03-31",
+        "subtotal": 540000,
+        "tax_amount": 54000,
+        "total_amount": 594000,
+        "line_count": 3
+      },
+      "verification": {
+        "eligible": true,
+        "findings": [
+          {
+            "rule_id": "V5",
+            "severity": "info",
+            "field": "currency",
+            "observed": null,
+            "expected": null
+          }
+        ]
+      },
+      "registration_attempts": [
+        {
+          "outcome": "registered",
+          "error_code": null,
+          "accounting_id": "ACC-0009",
+          "created_at": "2026-12-06T23:09:45.305989+00:00"
+        }
+      ]
+    }
+  ]
+}

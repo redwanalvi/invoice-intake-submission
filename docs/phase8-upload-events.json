@@ -1,0 +1,101 @@
+{
+  "source": "live sequential POST /documents to running application; invoice 01 and 09 reused from prior persisted records",
+  "started_at_utc": "2026-12-06T23:08:24.724362+00:00",
+  "events": [
+    {
+      "filename": "invoice_02.pdf",
+      "sha256": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "started_at_utc": "2026-12-06T23:08:24.759441+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 21.552,
+      "document_id_from_result_page": "83a8693bbff74cc0bd78e548bb52ed95",
+      "completed_at_utc": "2026-12-06T23:08:46.310780+00:00"
+    },
+    {
+      "filename": "invoice_03.pdf",
+      "sha256": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "started_at_utc": "2026-12-06T23:08:46.311338+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 7.473,
+      "document_id_from_result_page": "cb3f9c1a9bc44de7a0a225f893caf67e",
+      "completed_at_utc": "2026-12-06T23:08:53.784419+00:00"
+    },
+    {
+      "filename": "invoice_04.jpg",
+      "sha256": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "started_at_utc": "2026-12-06T23:08:53.785628+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 7.452,
+      "document_id_from_result_page": "21fd17c523ec43d7830a094254bedd97",
+      "completed_at_utc": "2026-12-06T23:09:01.237253+00:00"
+    },
+    {
+      "filename": "invoice_05.jpg",
+      "sha256": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "started_at_utc": "2026-12-06T23:09:01.238353+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 6.632,
+      "document_id_from_result_page": "7d9ccc1e59d847d289868729e7e5e8b0",
+      "completed_at_utc": "2026-12-06T23:09:07.869436+00:00"
+    },
+    {
+      "filename": "invoice_06.jpg",
+      "sha256": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "started_at_utc": "2026-12-06T23:09:07.870494+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 5.478,
+      "document_id_from_result_page": "700cbc56a94b4968ad68d9a6c67171de",
+      "completed_at_utc": "2026-12-06T23:09:13.348116+00:00"
+    },
+    {
+      "filename": "invoice_07.jpg",
+      "sha256": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "started_at_utc": "2026-12-06T23:09:13.349211+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 5.916,
+      "document_id_from_result_page": "2506834a063645ef8c6f4e915926bee1",
+      "completed_at_utc": "2026-12-06T23:09:19.264146+00:00"
+    },
+    {
+      "filename": "invoice_08.jpg",
+      "sha256": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "started_at_utc": "2026-12-06T23:09:19.265225+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 6.905,
+      "document_id_from_result_page": "d78fc691ac4f4ef99ce8b8661f3a2231",
+      "completed_at_utc": "2026-12-06T23:09:26.169342+00:00"
+    },
+    {
+      "filename": "invoice_10.jpg",
+      "sha256": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "started_at_utc": "2026-12-06T23:09:26.170109+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 4.947,
+      "document_id_from_result_page": "3dc5d9ab8c454d058a91c0e42ad72dac",
+      "completed_at_utc": "2026-12-06T23:09:31.116254+00:00"
+    },
+    {
+      "filename": "invoice_11.jpg",
+      "sha256": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "started_at_utc": "2026-12-06T23:09:31.117151+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 6.515,
+      "document_id_from_result_page": "7e1ed552b9604f3eab2079d7c36ec091",
+      "completed_at_utc": "2026-12-06T23:09:37.632055+00:00"
+    },
+    {
+      "filename": "invoice_12.jpg",
+      "sha256": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "started_at_utc": "2026-12-06T23:09:37.633545+00:00",
+      "http_status": 201,
+      "overall_processing_seconds": 7.721,
+      "document_id_from_result_page": "64b07f2685a54df2bac8b224419c353d",
+      "completed_at_utc": "2026-12-06T23:09:45.353879+00:00"
+    }
+  ],
+  "startup_check": {
+    "health_status": 200,
+    "ui_status": 200
+  },
+  "finished_at_utc": "2026-12-06T23:09:45.354317+00:00"
+}

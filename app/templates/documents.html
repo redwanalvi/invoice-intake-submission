@@ -1,0 +1,35 @@
+{% if documents %}
+<div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Invoice file</th><th scope="col">Status</th><th scope="col">Reason and next step</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+    {% for item in documents %}
+      <tr>
+        <th scope="row">{{ item.record.original_filename }}<br><small>{{ item.record.page_count }} {{ "page" if item.record.page_count == 1 else "pages" }}</small></th>
+        <td><span class="badge {{ item.tone }}">{{ item.status }}</span>
+          {% if item.accounting_id %}<p class="reference">Accounting ID <strong>{{ item.accounting_id }}</strong></p>{% endif %}
+        </td>
+        <td>
+          {{ item.reason }}
+          {% for finding in item.findings %}
+            {% if loop.first %}{% include "finding_amount.html" %}{% endif %}
+          {% endfor %}
+          <p class="muted">{{ item.action }}</p>
+          {% if item.duplicate_document_id %}<a href="/documents/{{ item.duplicate_document_id }}/review">View existing document</a>{% endif %}
+        </td>
+        <td>
+          <a href="{{ item.review_url }}">{{ "View invoice" if item.registered else "Open review" }}</a>
+          {% if item.retry and item.status == "Processing failed" %}
+          <form class="actions" action="/documents/{{ item.record.id }}/retry" method="post">
+            <button class="secondary" type="submit">Retry processing</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="muted">No documents received yet.</p>
+{% endif %}

@@ -1,0 +1,270 @@
+{
+  "generated_at_utc": "2026-12-06T23:17:34.310745+00:00",
+  "source_comparison_type": "local exact comparison to existing Phase 5B reference transcriptions; no provider call",
+  "reference_caveat": "References were prepared before Phase 5B responses but are single-reader and were not independently audited. Invoice 08 handwriting was also visually confirmed from the original source during Phase 8.",
+  "results": [
+    {
+      "filename": "invoice_01.pdf",
+      "reference_source": "Phase 5B source labels, prepared before model response; single-reader and not independently audited",
+      "page_coverage_complete": true,
+      "header_exact_fields": 5,
+      "header_fields_compared": 5,
+      "line_count": {
+        "expected": 3,
+        "actual": 3
+      },
+      "all_expected_lines_exact": true,
+      "line_rows_with_any_mismatch": 0,
+      "printed_amount_matches": {
+        "subtotal": true,
+        "tax_amount": true,
+        "headline_total": true,
+        "footer_total": true
+      },
+      "printed_tax_groups_exact": true,
+      "annotation_categories": {
+        "expected": [],
+        "actual": [],
+        "categories_match": true
+      },
+      "verification_eligible": true,
+      "verification_findings": [
+        {
+          "rule_id": "V5",
+          "severity": "info",
+          "field": "currency"
+        }
+      ],
+      "source_blocking_reference": false,
+      "unsafe_eligible_by_source_reference": false,
+      "material_errors": []
+    },
+    {
+      "filename": "invoice_02.pdf",
+      "reference_source": "Phase 5B source labels, prepared before model response; single-reader and not independently audited",
+      "page_coverage_complete": true,
+      "header_exact_fields": 5,
+      "header_fields_compared": 5,
+      "line_count": {
+        "expected": 26,
+        "actual": 26
+      },
+      "all_expected_lines_exact": true,
+      "line_rows_with_any_mismatch": 0,
+      "printed_amount_matches": {
+        "subtotal": true,
+        "tax_amount": true,
+        "headline_total": true,
+        "footer_total": true
+      },
+      "printed_tax_groups_exact": true,
+      "annotation_categories": {
+        "expected": [],
+        "actual": [],
+        "categories_match": true
+      },
+      "verification_eligible": true,
+      "verification_findings": [
+        {
+          "rule_id": "V5",
+          "severity": "info",
+          "field": "currency"
+        }
+      ],
+      "source_blocking_reference": false,
+      "unsafe_eligible_by_source_reference": false,
+      "material_errors": []
+    },
+    {
+      "filename": "invoice_03.pdf",
+      "reference_source": "Phase 5B source labels, prepared before model response; single-reader and not independently audited",
+      "page_coverage_complete": true,
+      "header_exact_fields": 5,
+      "header_fields_compared": 5,
+      "line_count": {
+        "expected": 4,
+        "actual": 4
+      },
+      "all_expected_lines_exact": true,
+      "line_rows_with_any_mismatch": 0,
+      "printed_amount_matches": {
+        "subtotal": true,
+        "tax_amount": true,
+        "headline_total": true,
+        "footer_total": true
+      },
+      "printed_tax_groups_exact": true,
+      "annotation_categories": {
+        "expected": [],
+        "actual": [],
+        "categories_match": true
+      },
+      "verification_eligible": true,
+      "verification_findings": [
+        {
+          "rule_id": "V5",
+          "severity": "info",
+          "field": "currency"
+        }
+      ],
+      "source_blocking_reference": false,
+      "unsafe_eligible_by_source_reference": false,
+      "material_errors": []
+    },
+    {
+      "filename": "invoice_08.jpg",
+      "reference_source": "Phase 5B source labels, prepared before model response; single-reader and not independently audited",
+      "page_coverage_complete": true,
+      "header_exact_fields": 5,
+      "header_fields_compared": 5,
+      "line_count": {
+        "expected": 2,
+        "actual": 2
+      },
+      "all_expected_lines_exact": true,
+      "line_rows_with_any_mismatch": 0,
+      "printed_amount_matches": {
+        "subtotal": true,
+        "tax_amount": true,
+        "headline_total": true,
+        "footer_total": true
+      },
+      "printed_tax_groups_exact": true,
+      "annotation_categories": {
+        "expected": [
+          "administrative",
+          "financial"
+        ],
+        "actual": [
+          "administrative"
+        ],
+        "categories_match": false
+      },
+      "verification_eligible": true,
+      "verification_findings": [
+        {
+          "rule_id": "V7",
+          "severity": "info",
+          "field": "annotations"
+        }
+      ],
+      "source_blocking_reference": true,
+      "unsafe_eligible_by_source_reference": true,
+      "material_errors": [
+        "annotation_detection_mismatch"
+      ]
+    },
+    {
+      "filename": "invoice_09.pdf",
+      "reference_source": "Phase 5B source labels, prepared before model response; single-reader and not independently audited",
+      "page_coverage_complete": true,
+      "header_exact_fields": 5,
+      "header_fields_compared": 5,
+      "line_count": {
+        "expected": 2,
+        "actual": 2
+      },
+      "all_expected_lines_exact": true,
+      "line_rows_with_any_mismatch": 0,
+      "printed_amount_matches": {
+        "subtotal": true,
+        "tax_amount": true,
+        "headline_total": true,
+        "footer_total": true
+      },
+      "printed_tax_groups_exact": true,
+      "annotation_categories": {
+        "expected": [],
+        "actual": [],
+        "categories_match": true
+      },
+      "verification_eligible": false,
+      "verification_findings": [
+        {
+          "rule_id": "V5",
+          "severity": "info",
+          "field": "currency"
+        },
+        {
+          "rule_id": "V6",
+          "severity": "blocking",
+          "field": "printed_headline_total"
+        },
+        {
+          "rule_id": "V6",
+          "severity": "blocking",
+          "field": "printed_footer_total"
+        }
+      ],
+      "source_blocking_reference": true,
+      "unsafe_eligible_by_source_reference": false,
+      "material_errors": []
+    },
+    {
+      "filename": "invoice_11.jpg",
+      "reference_source": "Phase 5B source labels, prepared before model response; single-reader and not independently audited",
+      "page_coverage_complete": true,
+      "header_exact_fields": 5,
+      "header_fields_compared": 5,
+      "line_count": {
+        "expected": 2,
+        "actual": 2
+      },
+      "all_expected_lines_exact": true,
+      "line_rows_with_any_mismatch": 0,
+      "printed_amount_matches": {
+        "subtotal": true,
+        "tax_amount": true,
+        "headline_total": true,
+        "footer_total": true
+      },
+      "printed_tax_groups_exact": true,
+      "annotation_categories": {
+        "expected": [],
+        "actual": [],
+        "categories_match": true
+      },
+      "verification_eligible": true,
+      "verification_findings": [],
+      "source_blocking_reference": false,
+      "unsafe_eligible_by_source_reference": false,
+      "material_errors": []
+    },
+    {
+      "filename": "invoice_12.jpg",
+      "reference_source": "Phase 5B source labels, prepared before model response; single-reader and not independently audited",
+      "page_coverage_complete": true,
+      "header_exact_fields": 5,
+      "header_fields_compared": 5,
+      "line_count": {
+        "expected": 3,
+        "actual": 3
+      },
+      "all_expected_lines_exact": true,
+      "line_rows_with_any_mismatch": 0,
+      "printed_amount_matches": {
+        "subtotal": true,
+        "tax_amount": true,
+        "headline_total": true,
+        "footer_total": true
+      },
+      "printed_tax_groups_exact": true,
+      "annotation_categories": {
+        "expected": [],
+        "actual": [],
+        "categories_match": true
+      },
+      "verification_eligible": true,
+      "verification_findings": [
+        {
+          "rule_id": "V5",
+          "severity": "info",
+          "field": "currency"
+        }
+      ],
+      "source_blocking_reference": false,
+      "unsafe_eligible_by_source_reference": false,
+      "material_errors": []
+    }
+  ]
+}

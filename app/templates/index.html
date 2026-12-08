@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice intake</title>
+  <link rel="stylesheet" href="/static/invoices.css">
+  <script src="/static/upload.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width">
+      <h1>Invoice intake <small lang="ja">請求書</small></h1>
+      <p>{{ "Automatic registration is on. Invoices that need review are held." if registration_mode == "auto" else "Manual registration is on. Review and approve each eligible invoice." }}</p>
+    </div>
+  </header>
+  <main class="page-width">
+    {% if message %}<p class="message" role="status">{{ message }}</p>{% endif %}
+    <section class="panel">
+      <h2>Upload invoices</h2>
+      <form id="upload" action="/documents" method="post" enctype="multipart/form-data">
+        <label for="file">Choose PDF or JPEG invoices, up to {{ max_upload_mb }} MiB per file</label>
+        <div class="actions">
+          <input id="file" name="file" type="file" accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg" multiple required>
+          <button type="submit">Upload and process</button>
+        </div>
+      </form>
+      <p class="muted">Keep this page open until processing finishes. If interrupted, check the document list before re-uploading. The server may already have saved the active file.</p>
+      <noscript><p>Enable JavaScript for multiple files and progress updates. A single file can still be uploaded.</p></noscript>
+      <p id="batch-progress" role="status" hidden></p>
+      <ul id="batch-files" class="batch-files" aria-label="Selected files"></ul>
+    </section>
+    <section class="panel" aria-labelledby="documents-heading">
+      <h2 id="documents-heading">Documents</h2>
+      <div id="documents">{% include "documents.html" %}</div>
+    </section>
+  </main>
+</body>
+</html>

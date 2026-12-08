@@ -1,0 +1,3 @@
+{% if finding.rule_id == "V6" and finding.field in ["printed_subtotal", "printed_tax_amount", "printed_headline_total", "printed_footer_total"] and finding.observed is integer and finding.expected is integer %}
+  <p class="amount-comparison">Printed ¥{{ "{:,}".format(finding.observed) }} · Calculated ¥{{ "{:,}".format(finding.expected) }} · Difference ¥{{ "{:,}".format((finding.observed - finding.expected)|abs) }}</p>
+{% endif %}

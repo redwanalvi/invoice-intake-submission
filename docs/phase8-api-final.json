@@ -1,0 +1,106 @@
+{
+  "source": "live authenticated GET /invoices via application container after final test run",
+  "captured_at_utc": "2026-12-06T23:30:41.905904+00:00",
+  "count": 9,
+  "invoices": [
+    {
+      "accounting_id": "ACC-0001",
+      "partner_code": "P-1001",
+      "invoice_number": "YM-2026-0107",
+      "issue_date": "2026-01-07",
+      "due_date": "2026-02-28",
+      "subtotal": 304000,
+      "tax_amount": 30400,
+      "total_amount": 334400,
+      "line_count": 3
+    },
+    {
+      "accounting_id": "ACC-0002",
+      "partner_code": "P-1004",
+      "invoice_number": "OSK-26-0112",
+      "issue_date": "2026-01-12",
+      "due_date": "2026-02-20",
+      "subtotal": 1419080,
+      "tax_amount": 141908,
+      "total_amount": 1560988,
+      "line_count": 26
+    },
+    {
+      "accounting_id": "ACC-0003",
+      "partner_code": "P-1003",
+      "invoice_number": "TF-2026-0115",
+      "issue_date": "2026-01-15",
+      "due_date": "2026-02-15",
+      "subtotal": 115340,
+      "tax_amount": 10017,
+      "total_amount": 125357,
+      "line_count": 4
+    },
+    {
+      "accounting_id": "ACC-0004",
+      "partner_code": "P-1002",
+      "invoice_number": "SATO-260118",
+      "issue_date": "2026-01-18",
+      "due_date": "2026-03-31",
+      "subtotal": 219000,
+      "tax_amount": 21900,
+      "total_amount": 240900,
+      "line_count": 2
+    },
+    {
+      "accounting_id": "ACC-0005",
+      "partner_code": "P-1005",
+      "invoice_number": "MIT-2026-011",
+      "issue_date": "2026-01-20",
+      "due_date": "2026-02-28",
+      "subtotal": 397000,
+      "tax_amount": 39700,
+      "total_amount": 436700,
+      "line_count": 3
+    },
+    {
+      "accounting_id": "ACC-0006",
+      "partner_code": "P-1001",
+      "invoice_number": "YM-2026-0122",
+      "issue_date": "2026-01-22",
+      "due_date": "2026-02-28",
+      "subtotal": 93000,
+      "tax_amount": 9300,
+      "total_amount": 102300,
+      "line_count": 2
+    },
+    {
+      "accounting_id": "ACC-0007",
+      "partner_code": "P-1003",
+      "invoice_number": "TF-2026-0125",
+      "issue_date": "2026-01-25",
+      "due_date": "2026-02-25",
+      "subtotal": 110000,
+      "tax_amount": 8936,
+      "total_amount": 118936,
+      "line_count": 2
+    },
+    {
+      "accounting_id": "ACC-0008",
+      "partner_code": "P-1002",
+      "invoice_number": "SATO-260205",
+      "issue_date": "2026-02-05",
+      "due_date": "2026-03-31",
+      "subtotal": 113700,
+      "tax_amount": 11370,
+      "total_amount": 125070,
+      "line_count": 2
+    },
+    {
+      "accounting_id": "ACC-0009",
+      "partner_code": "P-1005",
+      "invoice_number": "MIT-2026-014",
+      "issue_date": "2026-02-10",
+      "due_date": "2026-03-31",
+      "subtotal": 540000,
+      "tax_amount": 54000,
+      "total_amount": 594000,
+      "line_count": 3
+    }
+  ]
+}

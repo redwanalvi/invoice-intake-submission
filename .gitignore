@@ -1,0 +1,50 @@
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+.envrc
+.aws/
+secrets/
+credentials*.json
+*service-account*.json
+*.pem
+*.key
+.agents/
+.codex/
+
+# Python environments, caches and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local invoice data, provider responses and database files
+/data/
+/runtime/
+/uploads/
+/artifacts/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Editor and OS artifacts
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Local benchmark references, provider output and demo captures
+/benchmarks/private/
+/demo-local/
